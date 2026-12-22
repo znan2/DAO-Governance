@@ -17,9 +17,9 @@ contract DaoGovernanceScript is Script {
     function setUp() public {}
 
     function run() public {
-        uint256 deployerPrivateKey = "PK";
-        address deployer = vm.addr(deployerPrivateKey);
-        vm.startBroadcast();
+        // 배포 키는 환경 변수로만 받는다: PRIVATE_KEY=... forge script ...
+        uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
+        vm.startBroadcast(deployerPrivateKey);
         DaoGovernanceV1 daoV1 = new DaoGovernanceV1();
         WAYToken token = new WAYToken();
         // V1 초기화
